@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Monexa Dashboard</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js" defer></script>
+
+    <script type="module" src="app.js"></script>
+</head>
+
+<body>
+
+    <!-- หน้าเข้าสู่ระบบ -->
+    <section id="authSection" class="auth">
+
+        <form id="authForm" class="panel login">
+
+            <h1>Monexa</h1>
+            <p>ระบบบันทึกรายรับ–รายจ่าย</p>
+
+            <label>อีเมล
+                <input id="email" type="email" required>
+            </label>
+
+            <label>รหัสผ่าน
+                <input id="password" type="password" minlength="6" required>
+            </label>
+
+            <button type="submit">เข้าสู่ระบบ</button>
+
+            <button id="registerBtn" type="button" class="secondary">
+                สมัครสมาชิก
+            </button>
+
+            <p id="authMessage" role="status"></p>
+
+        </form>
+
+    </section>
+
+    <!-- หน้าหลัก Dashboard -->
+    <div id="dashboard" hidden>
+
+        <!-- เมนูด้านซ้าย -->
+        <aside>
+
+            <h2>Monexa</h2>
+
+            <nav>
+                <a href="#overview">ภาพรวม</a>
+                <a href="#charts">กราฟการเงิน</a>
+                <a href="#transactions">รายการทั้งหมด</a>
+            </nav>
+
+            <button id="logout" class="secondary">
+                ออกจากระบบ
+            </button>
+
+        </aside>
+
+        <main>
+
+            <header id="overview">
+
+                <div>
+                    <h1>ภาพรวมการเงิน</h1>
+                    <p id="userEmail"></p>
+                </div>
+
+                <button id="addBtn">+ เพิ่มรายการ</button>
+
+            </header>
+
+            <!-- การ์ดสรุปการเงิน -->
+            <div class="cards">
+
+                <article class="panel">
+                    <small>ยอดคงเหลือทั้งหมด</small>
+                    <h2 id="balance">฿0</h2>
+                </article>
+
+                <article class="panel">
+                    <small>รายรับเดือนนี้</small>
+                    <h2 id="income" class="green">฿0</h2>
+                </article>
+
+                <article class="panel">
+                    <small>รายจ่ายเดือนนี้</small>
+                    <h2 id="expense" class="red">฿0</h2>
+                </article>
+
+                <article class="panel">
+                    <small>เงินออมสุทธิเดือนนี้</small>
+                    <h2 id="saving">฿0</h2>
+                </article>
+
+            </div>
+
+            <!-- กราฟการเงิน -->
+            <div id="charts" class="charts">
+
+                <section class="panel">
+                    <h3>Cashflow 6 เดือน</h3>
+                    <canvas id="cashChart"></canvas>
+                </section>
+
+                <section class="panel">
+                    <h3>หมวดหมู่รายจ่ายเดือนนี้</h3>
+                    <canvas id="categoryChart"></canvas>
+                </section>
+
+            </div>
+
+            <!-- ตารางประวัติรายการ -->
+            <section class="panel" id="transactions">
+
+                <h3>ประวัติรายการ</h3>
+
+                <p id="status" role="status"></p>
+
+                <div class="scroll">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>วันที่</th>
+                                <th>รายการ</th>
+                                <th>หมวดหมู่</th>
+                                <th>ประเภท</th>
+                                <th>จำนวนเงิน</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="rows"></tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+            <!-- หน้าต่างเพิ่มและแก้ไขรายการ -->
+            <dialog id="editor">
+
+                <form id="transactionForm">
+
+                    <h2 id="editorTitle">เพิ่มรายการ</h2>
+
+                    <label>ชื่อรายการ
+                        <input id="description" required>
+                    </label>
+
+                    <label>ประเภท
+                        <select id="type">
+                            <option value="income">รายรับ</option>
+                            <option value="expense">รายจ่าย</option>
+                        </select>
+                    </label>
+
+                    <label>หมวดหมู่
+                        <input id="category" required placeholder="เช่น อาหาร">
+                    </label>
+
+                    <label>จำนวนเงิน
+                        <input id="amount" type="number"
+                            min="0.01" step="0.01" required>
+                    </label>
+
+                    <label>วันที่
+                        <input id="date" type="date" required>
+                    </label>
+
+                    <p id="editMessage" role="status"></p>
+
+                    <div class="actions">
+
+                        <button type="submit">บันทึก</button>
+
+                        <button type="button" id="cancel" class="secondary">
+                            ยกเลิก
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </dialog>
+
+        </main>
+
+    </div>
+
+</body>
+</html>
